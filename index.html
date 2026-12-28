@@ -73,6 +73,7 @@ details{margin-top:4px}summary{font-weight:700;min-height:44px;display:flex;alig
 #sb h2{padding-right:50px;margin-bottom:8px}#sb #new{white-space:nowrap;flex:none}.btn.main{margin-top:10px}
 #note{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;width:max-content;max-width:90vw}
 #load{min-height:80vh;min-height:80dvh;display:grid;place-content:center;gap:14px;text-align:center;padding:20px}#load h1{font-size:64px;justify-content:center}#load div{height:14px;border-radius:7px;background:#c6d0d7;overflow:hidden;width:min(280px,70vw);margin:auto}#prog{display:block;height:100%;width:3%;background:var(--go)}
+.tw .w{padding-bottom:3px}.tw .fix .t{color:var(--soft);font-weight:400}.tw .line{align-items:flex-start}.tw .rm{margin-left:auto;flex:none;width:44px;min-height:44px;border:0;background:none;color:var(--soft);padding:0}.tw .rm svg{display:block;margin:auto}#t-lines{margin:14px 0}#t-say{margin-bottom:8px}.tw .seg{margin:4px 0 12px}
 .space{height:150px}body.open .space{height:70vh}
 @media(prefers-reduced-motion:no-preference){.p i{transition:transform .09s}#sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px)}}#blob:active svg{transform:rotate(-8deg)}}
 </style>
@@ -92,7 +93,15 @@ details{margin-top:4px}summary{font-weight:700;min-height:44px;display:flex;alig
 <div class="seg" role="group" aria-label="View"><button id="vw" type="button">Words</button><button id="vb" type="button">Bars</button></div>
 <label class="sl" for="bpm"><span><b>Tempo</b><b><span id="bpmv" style="display:inline;color:inherit;font-size:inherit"></span> bpm</b></span><input id="bpm" type="range" min="60" max="170"></label>
 <div class="row"><button class="btn sm" id="pic" type="button">See the painting</button><button class="btn sm" id="keyb" type="button">Colour key</button><button class="btn sm" id="copyv" type="button">Copy</button><button class="btn sm" id="txt" type="button">Text file</button></div></div></section>
-<section class="box"><h2>Look up a sound</h2><p class="hint">Any word or phrase, to see its rhythm and everything that rhymes.</p><form class="find"><input id="q1" aria-label="Word or phrase" placeholder="orange" autocomplete="off" autocapitalize="none"><button class="btn" type="submit">Look</button></form><button class="btn sm" id="rand" type="button" style="margin-top:8px">Surprise me</button></section>
+<!-- ORANGE PHONE EDIT: saying twister -->
+<section class="box tw" id="twist"><h2>Twist a saying</h2><p class="hint">Say it straight first so people know it, then bend it.</p>
+<div class="f"><select id="t-say" aria-label="Saying"></select></div>
+<form class="find" id="t-own"><input id="t-mine" aria-label="Your own saying" placeholder="or type your own" autocomplete="off"><button class="btn" type="submit">Use it</button></form>
+<div id="t-lines"></div>
+<div class="row"><button class="btn" id="t-trade" type="button">Trade places</button><button class="btn" id="t-sound" type="button">Sounds like</button><button class="btn" id="t-rhyme" type="button">Rhyme</button></div>
+<p class="hint" style="margin:12px 0">Tap a word up top to pick what gets swapped. Tap a swapped word below it to try another.</p>
+<div class="row"><button class="btn sm" id="t-page2" type="button">Open as a page</button><button class="btn sm" id="t-add" type="button">Add to this page</button></div></section>
+<section class="box"><h2>Look up a sound</h2><p class="hint">Any word or phrase, to see its rhythm and everything that rhymes.</p><form class="find look"><input id="q1" aria-label="Word or phrase" placeholder="orange" autocomplete="off" autocapitalize="none"><button class="btn" type="submit">Look</button></form><button class="btn sm" id="rand" type="button" style="margin-top:8px">Surprise me</button></section>
 <section class="box"><h2>The mix</h2><p class="hint">Words are picked by sound alone. Nothing here knows what they mean.</p>
 <div class="seg" role="group" aria-label="Shape"><button id="m-sentence" type="button">Sentence shaped</button><button id="m-soup" type="button">Pure soup</button></div>
 <div class="mix">
@@ -108,7 +117,7 @@ details{margin-top:4px}summary{font-weight:700;min-height:44px;display:flex;alig
 <div class="f"><label for="start">Rhyme with this word</label><input id="start" placeholder="any word" autocomplete="off" autocapitalize="none"></div>
 <div><label class="ck" for="m-fresh"><input type="checkbox" id="m-fresh">Skip worn out lyric words</label><label class="ck" for="m-near"><input type="checkbox" id="m-near">Allow near rhymes</label><label class="ck" for="m-mine"><input type="checkbox" id="m-mine">Use my binder words</label><label class="ck" for="m-swear"><input type="checkbox" id="m-swear">Allow swearing</label></div></div></details>
 <button class="btn main" id="new2" type="button">New verse</button></section></div>
-<div id="v-binder" hidden><section class="box"><h2>Kept words</h2><p class="hint">Filed by vowel. Tap one to look it up.</p><form class="find"><input id="q2" aria-label="Word or phrase" placeholder="any word or phrase" autocomplete="off" autocapitalize="none"><button class="btn" type="submit">Look</button></form><div id="fam"></div></section><section class="box"><h2>Saved pages</h2><div id="pages"></div></section></div>
+<div id="v-binder" hidden><section class="box"><h2>Kept words</h2><p class="hint">Filed by vowel. Tap one to look it up.</p><form class="find look"><input id="q2" aria-label="Word or phrase" placeholder="any word or phrase" autocomplete="off" autocapitalize="none"><button class="btn" type="submit">Look</button></form><div id="fam"></div></section><section class="box"><h2>Saved pages</h2><div id="pages"></div></section></div>
 <div id="v-song" hidden><section class="box"><h2>Style</h2><div id="vibes"></div><div class="f"><label for="style">Describe it your way</label><textarea id="style" rows="3"></textarea></div></section>
 <section class="box"><h2>Parts</h2><p class="hint">Fill each part from this page, a saved page, or a fresh one.</p><div id="parts"></div><button class="btn" id="refill" type="button" style="margin-top:8px">Repaint the whole song</button></section>
 <section class="box"><h2>Song sheet</h2><p class="hint">Paste this into your music app. Lyrics are untouched and only the bracketed lines are added.</p><textarea id="out" readonly aria-label="Song sheet"></textarea><div class="row"><button class="btn main" id="copys" type="button">Copy song sheet</button><button class="btn" id="txts" type="button">Text file</button></div></section></div>
@@ -155,10 +164,22 @@ function guess(w){
 function look(raw){const w=raw.toLowerCase().replace(/[’]/g,"'").replace(/^'+|'+$/g,'');let o=map.get(w);if(o)return o;
   const parts=w.split(/[\s-]+/).filter(Boolean);
   if(parts.length>1){const os=parts.map(look);const syl=os.flatMap(o=>o.syl.length===1?[{...o.syl[0],s:o.r<120?0:1}]:o.syl);if(!syl.some(s=>s.s))syl[syl.length-1]={...syl[syl.length-1],s:1};return mk(w,syl,os.some(o=>o.g))}
+  if(/^[a-z]'s$/.test(w))return mk(w,parse(LTR[w[0]]));
   const c=w.replace(/[^a-z']/g,'');
   if(/'s$/.test(c)&&map.get(c.slice(0,-2))){const b=map.get(c.slice(0,-2)),syl=b.syl.map(s=>({...s}));const l=syl[syl.length-1];l.co+=/[ptkf8]$/.test(l.co)?'s':'z';return mk(w,syl)}
   if(/in'?$/.test(c)&&map.get(c.replace(/'?$/,'g'))){const b=map.get(c.replace(/'?$/,'g')),syl=b.syl.map(s=>({...s}));syl[syl.length-1].co='n';return mk(w,syl)}
   return mk(w,guess(c||'a'),true)}
+// ORANGE PHONE EDIT: swaps for the saying twister. Letters open words that start with their name, so L gives elbows
+const ABC={a:"aprons acres aliens apes angles",b:"bees beans beaks beetles beavers",c:"seas seeds seals seats ceilings",d:"deeds demons details detours",e:"eels eagles easels ears",f:"efforts effects",g:"jeans jeeps genes",h:"aches",i:"eyes islands irons icicles",j:"jays jails jailers",k:"cakes capes cables canes",l:"elbows elves elms elk elephants",m:"embers emblems",n:"engines enemies entrances",o:"oceans ovens oats oboes",p:"peas peanuts peaches peacocks",q:"cues cucumbers cubicles cubes",r:"arms arches arteries armies",s:"escorts essays estates",t:"tease teeth teapots teachers teams tea",u:"unicorns uniforms unions utensils",v:"veins vehicles",w:"doubles",x:"exits extras experts",y:"wives wires wines",z:"zebras"};
+const LTR={a:"I'z",b:"bK'z",c:"sK'z",d:"dK'z",e:"K'z",f:"G'fs",g:"jK'z",h:"I'cCz",i:"F'z",j:"jI'z",k:"kI'z",l:"G'lz",m:"G'mz",n:"G'nz",o:"L'z",p:"pK'z",q:"kyO'z",r:"A'rz",s:"G'sCz",t:"tK'z",u:"yO'z",v:"vK'z",w:"dC'bClyOz",x:"G'ksCz",y:"wF'z",z:"zK'z"};
+const flat=o=>o.syl.map(s=>s.on+s.v+s.co).join('');
+const abc=w=>/^[a-z]'s$/i.test(w)?w[0].toLowerCase():'';
+function swaps(w,tag,mode,o){const L=abc(w),b=look(w),good=(x,t)=>x.w!==b.w&&ok(x,o.swear)&&x.r<7000&&x.w.length>2&&!x.w.includes("'")&&!NOPE.has(x.w)&&!(o.fresh&&WORN.has(x.w))&&(!t||x.p===t);
+  const t=L?'p':tag;
+  if(mode==='rhyme'){const n0=b.syl.length,all=rhymes(b,o.swear).filter(x=>good(x,t)),same=all.filter(x=>x.syl.length===n0),a=same.length>5?same:[...same,...all.filter(x=>x.syl.length!==n0&&x.syl.length<=n0+1)],n=a.length<4?near(b,o.swear).slice(0,80).filter(x=>good(x,t)&&x.syl.length<=b.syl.length+1):[];return[...new Set([...a,...n].slice(0,24).map(x=>x.w))]}
+  if(L)return ABC[L].split(' ');
+  const k=flat(b);return W.filter(x=>x.p&&flat(x).startsWith(k)&&(flat(x)===k?good(x)&&x.p!=='e'||x.w!==b.w&&ok(x,o.swear)&&x.r<20000:good(x,t)&&!x.w.startsWith(b.w+'s'))).sort((x,y)=>x.syl.length-y.syl.length||x.r-y.r).slice(0,16).map(x=>x.w)}
+const tagOf=w=>{if(abc(w))return'L';const o=map.get(w.toLowerCase());return o&&o.r>150?o.p:''};
 function mk(w,syl,g){const a=anchor(syl);const o={w,syl,p:'',r:99999,a,st:st(syl),k:keyOf(syl,a),t:skel(syl,a),g:!!g,hit:0};return o}
 const say=o=>o.syl.map((s,i)=>{const on=i?splitOn(o.syl[i-1].co)[1]:s.on;const co=i<o.syl.length-1?splitOn(s.co)[0]:s.co;const f=x=>[...x].map(c=>CN[c]||c).join('');const t=f(on)+VN[s.v]+f(co);return s.s===1?t.toUpperCase():t}).join('-');
 function splitOn(c){if(c.length<2)return['',c];const l2=c.slice(-2);if(/^([pbtdkgf8]r|[pbkgfs]l|s[ptkmnw]|[tdkgs]w|.y)$/.test(l2)&&c.length>1)return[c.slice(0,-2),l2];return[c.slice(0,-1),c.slice(-1)]}
@@ -242,7 +263,7 @@ function bar(syl,steps){const n=syl.length;if(!n)return[];const g=steps/n,INF=1e
   for(let i=0;i<n;i++){c.push(new Float64Array(steps).fill(INF));b.push(new Int16Array(steps).fill(-1));for(let p=i;p<=steps-(n-i);p++){const m=p%4===0?0:p%2===0?1:2;const s=syl[i].s;const here=s===1?[0,1.2,3][m]:s===2?[.3,.6,1.4][m]:[1.6,.3,.2][m];
       if(i===0){c[0][p]=here+p*.25;continue}for(let q=i-1;q<p;q++){const d=p-q,v=c[i-1][q]+here+Math.pow(d-g,2)*.22;if(v<c[i][p]){c[i][p]=v;b[i][p]=q}}}}
   let e=0;for(let p=0;p<steps;p++)if(c[n-1][p]+(steps-1-p)*.12<c[n-1][e]+(steps-1-e)*.12)e=p;const out=[];for(let i=n-1;i>=0;i--){out[i]=e;e=b[i][e]}return out}
-return{hits,load,look,rhymes,near,beat,mash,verse,reline,bar,say,VN,get size(){return W.length},random:()=>{const c=W.filter(x=>x.syl.length>2&&x.r<16000&&x.p&&!x.x);return pick(c,Math.random)}}
+return{swaps,tagOf,abc,FAN,ABC,hits,load,look,rhymes,near,beat,mash,verse,reline,bar,say,VN,get size(){return W.length},random:()=>{const c=W.filter(x=>x.syl.length>2&&x.r<16000&&x.p&&!x.x);return pick(c,Math.random)}}
 })();
 // GREEN PHONE EDIT: page, paint and song sheet
 (()=>{
@@ -364,6 +385,92 @@ function drawSong(){if(!S.song.set)fillSong();const v=$('#vibes');v.replaceChild
 const TIPS={page:['Matching colours are matching vowels. Two lines ending in the same colour rhyme, or come close.','Rhymes that match two or three strokes back sound richer than rhymes that match only the last one.','Tap the number beside a line to lock it. New verse then builds around it.','B, D, G, K, P and T stop the air, so they land like drum hits. Slide Punch up for more of them.','Say it out loud at tempo. The mouth finds a clumsy line faster than the eye does.','Tall stroke, thin stroke, tall stroke, thin stroke. That zigzag is the rhythm.'],binder:['Words are filed by sound, not by meaning, so a drawer is a ready made rhyme family.','Turn on Use my binder words in the mix and new verses reach for these first.'],song:['Your lyrics are copied into the song sheet exactly as they are. Only the bracketed lines are added.','A hook with fewer beats than the verse gives the singer room.']};let ti={};
 function tip(){const b=$('#tip');if(!b.hidden){b.hidden=true;return}const l=TIPS[tab];ti[tab]=((ti[tab]??-1)+1)%l.length;b.textContent=l[ti[tab]];b.hidden=false}
 function go2(t){tab=t;stop();closeSheet();$('#tip').hidden=true;['page','binder','song'].forEach(x=>{$('#v-'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-pressed',x===t)});if(t==='binder')drawBinder();if(t==='song')drawSong();if(t==='page')draw();scrollTo(0,0)}
+// ---------- ORANGE PHONE EDIT: saying twister. {word:tag} marks a slot
+const SAYINGS=`Dot your {i's:L} and cross your {t's:L}
+Mind your {p's:L} and {q's:L}
+Don't count your {chickens:p} before they {hatch:v}
+Don't put all your {eggs:p} in one {basket:n}
+A {bird:n} in the {hand:n} is worth two in the {bush:n}
+The early {bird:n} gets the {worm:n}
+Kill two {birds:p} with one {stone:n}
+A rolling {stone:n} gathers no {moss:n}
+You can lead a {horse:n} to {water:n} but you can't make him {drink:v}
+Don't look a gift {horse:n} in the {mouth:n}
+Put the {cart:n} before the {horse:n}
+You can't teach an old {dog:n} new {tricks:p}
+Let sleeping {dogs:p} {lie:v}
+It's raining {cats:p} and {dogs:p}
+When the {cat:n} is away the {mice:p} will {play:v}
+Let the {cat:n} out of the {bag:n}
+Don't judge a {book:n} by its {cover:n}
+Don't bite the {hand:n} that {feeds:z} you
+You can't have your {cake:n} and {eat:v} it too
+An {apple:n} a {day:n} keeps the {doctor:n} away
+The {apple:n} doesn't fall far from the {tree:n}
+Too many {cooks:p} spoil the {broth:n}
+The {pot:n} calling the {kettle:n} black
+If you can't stand the {heat:n} get out of the {kitchen:n}
+Out of the frying {pan:n} and into the {fire:n}
+Where there's {smoke:n} there's {fire:n}
+Strike while the {iron:n} is {hot:j}
+Hit the {nail:n} on the {head:n}
+The squeaky {wheel:n} gets the {grease:n}
+Make {hay:n} while the {sun:n} {shines:z}
+Every {cloud:n} has a silver {lining:n}
+The {grass:n} is always greener on the other {side:n}
+People in glass {houses:p} shouldn't throw {stones:p}
+All that {glitters:z} is not {gold:n}
+One man's {trash:n} is another man's {treasure:n}
+If the {shoe:n} {fits:z} {wear:v} it
+Burn the {candle:n} at both {ends:p}
+{Actions:p} speak louder than {words:p}
+The {pen:n} is mightier than the {sword:n}
+{Blood:n} is thicker than {water:n}
+Plenty of {fish:p} in the {sea:n}
+Keep your {friends:p} close and your {enemies:p} closer`.split('\n');
+let T;const plain=t=>t.replace(/[{]([^:]+):.[}]/g,'$1');
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function setSaying(src){const tags=[...src.matchAll(/[{]([^:]+):(.)[}]/g)],t=plain(src),ts=toks(t),slot={};let at=0;
+  tags.forEach(m=>{const i=ts.findIndex((x,k)=>k>=at&&x.w===m[1]);if(i>=0){slot[i]=m[2];at=i+1}});
+  if(!tags.length){const c=ts.map((x,i)=>[i,E.tagOf(x.w)]).filter(x=>x[1]&&'Lnpvzjdg'.includes(x[1]));(c.length?c.slice(-2):[[ts.length-1,'n']]).forEach(([i,g])=>slot[i]=g)}
+  T=S.tw={src,t,slot,lines:[]};drawTwist();save()}
+function fixLine(ws){const o=ws.map((w,i)=>{const n=ws[i+1];return n&&/^an?$/i.test(w)&&T.slot[i+1]?(w[0]+(E.FAN(n.toLowerCase())?'n':'')):w});o[0]=o[0][0].toUpperCase()+o[0].slice(1);return o}
+// a word that changes jobs changes its ending too: two stones with one bird
+const ODD={mice:'mouse',fish:'fish',enemies:'enemy',water:'water'},ODDS={mouse:'mice',fish:'fish',enemy:'enemies'};
+const refit=(w,from,to)=>{const s=x=>'pz'.includes(x),n=x=>'nvj'.includes(x);if(s(from)&&n(to))return ODD[w]||(/ies$/.test(w)&&w.length>4?w.slice(0,-3)+'y':/(ch|sh|ss|x)es$/.test(w)?w.slice(0,-2):w.replace(/s$/,''));
+  if(n(from)&&s(to))return ODDS[w]||(/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':/(ch|sh|s|x)$/.test(w)?w+'es':w+'s');return w};
+const lineText=ws=>{const ts=toks(T.t);return join(ts.map((x,i)=>({...x,w:ws[i]})))};
+function makeTwist(mode){const base=toks(T.t).map(x=>x.w),ix=Object.keys(T.slot).map(Number).sort((a,b)=>a-b),o=S.mix,ws=[...base],lw=i=>E.abc(base[i])?base[i]:base[i].toLowerCase(),end=ix[ix.length-1];
+  if(mode==='trade'){const by=1+Math.floor(Math.random()*(ix.length-1));ix.forEach((i,k)=>{const from=ix[(k+by)%ix.length];ws[i]=E.abc(base[from])?lw(from):refit(lw(from),T.slot[from],T.slot[i]);if(i===end&&E.abc(ws[i]))ws[i]=T.lines.some(l=>l.m==='trade')?shuf(E.ABC[E.abc(ws[i])].split(' '))[0]:E.ABC[E.abc(ws[i])].split(' ')[0]});return ws}
+  let hit=0;ix.forEach(i=>{if(i!==end&&Math.random()<.35)return;
+    if(mode==='sound'&&T.slot[i]==='L'){const ls=shuf(Object.keys(E.ABC)),own=E.abc(base[i])||ls[0];if(i!==end){ws[i]=ls[0]+"'s";hit=1;return}ws[i]=shuf(E.ABC[Math.random()<.35?own:ls[1]].split(' '))[0];hit=1;return}
+    const c=E.swaps(lw(i),T.slot[i],mode,o).filter(w=>!ws.includes(w));if(c.length){ws[i]=c[Math.floor(Math.pow(Math.random(),1.5)*Math.min(12,c.length))];hit=1}});
+  if(!hit)for(const i of ix){const c=E.swaps(lw(i),T.slot[i],mode,o);if(c.length){ws[i]=shuf(c.slice(0,12))[0];hit=1;break}}
+  return hit?ws:null}
+function twist(mode){const ix=Object.keys(T.slot);if(!ix.length)return note('Tap a word in the saying first');if(mode==='trade'&&ix.length<2)return note('Trading needs two words picked');
+  if(T.lines.length>=15)return note('That is a full page. Open it or take a line out.');
+  const seen=new Set([lineText(fixLine(toks(T.t).map(x=>x.w))),...T.lines.map(l=>lineText(l.w))]);
+  for(let k=0;k<50;k++){const m=makeTwist(mode);if(!m)break;const w=fixLine(m);if(!seen.has(lineText(w))){T.lines.push({m:mode,w});drawTwist();return save()}}
+  note(mode==='sound'?'Nothing else sounds like those words':mode==='trade'?'Those words have traded every way they can':'No more rhymes for those words')}
+function nextWord(l,i){const L=T.lines[l],orig=toks(T.t)[i].w,b=E.abc(orig)?orig:orig.toLowerCase(),g=T.slot[i]||E.tagOf(orig)||'n',cur=L.w[i].toLowerCase();
+  const all=[...new Set([...E.swaps(b,g,'sound',S.mix),...(g==='L'?Object.values(E.ABC).map(x=>x.split(' ')[0]):[]),...E.swaps(b,g,'rhyme',S.mix)])];if(!all.length)return note(`Nothing to swap in for ${orig}`);
+  const ws=[...L.w];ws[i]=all[(all.indexOf(cur)+1)%all.length];L.w=fixLine(ws);drawTwist();save()}
+function drawTwist(){const box=$('#t-lines');box.replaceChildren();const ts=toks(T.t),base=ts.map(x=>x.w);
+  const row=(ws,l)=>{const d=el('div','line'),w=el('div','ws');ws.forEach((x,i)=>{const b=wordEl({...ts[i],w:x},0,i);delete b.dataset.l;delete b.dataset.w;const live=T.slot[i]!=null||(l>=0&&x.toLowerCase()!==base[i].toLowerCase()&&!/^an?$/i.test(x));
+      if(l<0){b.classList.toggle('on',live);b.setAttribute('aria-pressed',live);b.onclick=()=>{if(live)delete T.slot[i];else T.slot[i]=E.tagOf(x)||'n';drawTwist();save()}}
+      else if(live)b.onclick=()=>nextWord(l,i);else{b.classList.add('fix');b.disabled=true}w.append(b)});d.append(w);
+    if(l>=0){const r=el('button','rm');r.type='button';r.setAttribute('aria-label','Take this line out');r.innerHTML='<svg width="14" height="14" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';r.onclick=()=>{T.lines.splice(l,1);drawTwist();save()};d.append(r)}box.append(d)};
+  row(base,-1);T.lines.forEach((l,i)=>row(l.w,i));
+  const s=$('#t-say');s.replaceChildren();[...(S.sayings||[]),...SAYINGS].forEach(x=>{const o=el('option','',plain(x));o.value=x;s.append(o)});s.value=T.src}
+const twistLines=()=>[T.t,...T.lines.map(l=>lineText(l.w))];
+function wireTwist(){
+  $('#t-say').onchange=e=>setSaying(e.target.value);
+  $('#t-own').onsubmit=e=>{e.preventDefault();const i=$('#t-mine'),v=i.value.replace(/[{}\n]/g,'').replace(/[’]/g,"'").trim().slice(0,160);if(toks(v).length<2)return note('Type a saying with a few words');i.blur();i.value='';S.sayings=[v,...(S.sayings||[]).filter(x=>x!==v)].slice(0,40);setSaying(v)};
+  ['trade','sound','rhyme'].forEach(m=>$('#t-'+m).onclick=()=>twist(m));
+  const show=()=>$('#card').scrollIntoView({block:'start',behavior:'smooth'});
+  $('#t-page2').onclick=()=>{closeSheet();setPage('Twisted saying',twistLines());show()};
+  $('#t-add').onclick=()=>{closeSheet();snap();S.lines=[...S.lines,...twistLines()];stop();draw();show();note('Added to the page')};
+  if(S.tw&&S.tw.t&&S.tw.slot&&S.tw.lines){T=S.tw;drawTwist()}else setSaying(SAYINGS[0])}
 // ---------- wire up
 function wire(){
   $('#shelf').append(...SAMPLES.map(s=>card(s.t,s.l,()=>{setPage(s.t,[...s.l]);note(s.n)},s.k)));
@@ -380,9 +487,9 @@ function wire(){
   const M=S.mix;['size','rhyme','punch','odd'].forEach(k=>{const i=$('#m-'+k);i.value=M[k];i.onchange=()=>{M[k]=+i.value;save()}});['metre','scheme','beats','lines'].forEach(k=>{const i=$('#m-'+k);i.value=M[k];i.onchange=()=>{M[k]=isNaN(i.value)?i.value:+i.value;save()}});['fresh','near','swear','mine'].forEach(k=>{const i=$('#m-'+k);i.checked=M[k];i.onchange=()=>{M[k]=i.checked;save()}});
   const sh=()=>['sentence','soup'].forEach(k=>$('#m-'+k).setAttribute('aria-pressed',M.shape===k));['sentence','soup'].forEach(k=>$('#m-'+k).onclick=()=>{M.shape=k;sh();save()});sh();
   $('#start').value=S.start;$('#start').oninput=e=>{S.start=e.target.value;save()};
-  document.querySelectorAll('.find').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input');i.blur();look(i.value)});$('#rand').onclick=()=>look(E.random().w);
+  document.querySelectorAll('.look').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input');i.blur();look(i.value)});$('#rand').onclick=()=>look(E.random().w);
   $('#style').oninput=e=>{S.song.style=e.target.value;$('#out').value=songText();save()};$('#refill').onclick=()=>{fillSong();drawSong()};$('#copys').onclick=()=>copy($('#out').value,'Song sheet copied');$('#txts').onclick=()=>dl(new Blob([$('#out').value],{type:'text/plain'}),'song','txt');
-  if(!S.lines.length){S.title=SAMPLES[0].t;S.lines=[...SAMPLES[0].l]}draw()}
+  if(!S.lines.length){S.title=SAMPLES[0].t;S.lines=[...SAMPLES[0].l]}draw();wireTwist()}
 (async()=>{try{const r=await fetch('words.txt');if(!r.ok)throw 0;const rd=r.body&&r.body.getReader?r.body.getReader():null;let t='';if(rd){const d=new TextDecoder();let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;t+=d.decode(value,{stream:true});$('#prog').style.width=Math.min(100,n/8300)+'%'}t+=d.decode()}else t=await r.text();E.load(t);wire();$('#load').hidden=true;$('#app').hidden=false}catch(e){$('#load p').textContent='The word list did not load. Check the connection and reload the page.';console.error(e)}})();
 })();
 
