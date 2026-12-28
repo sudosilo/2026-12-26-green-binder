@@ -17,7 +17,7 @@ header{padding-top:14px}.top{display:flex;align-items:center;justify-content:spa
 h1{font-size:44px;line-height:1;letter-spacing:.5px;display:flex}
 #blob{border:0;background:none;padding:0;width:56px;height:52px}#blob svg{display:block;width:56px;height:52px}
 #tip{position:absolute;right:0;top:58px;z-index:6;width:min(300px,86vw);background:var(--ink);color:#fff;border:0;border-radius:18px 4px 18px 18px;padding:14px 16px;text-align:left;font-size:16px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px;background:#cbd5db;border-radius:16px;padding:4px}
+nav{display:grid;grid-template-columns:repeat(5,auto);gap:3px;margin-top:12px;background:#cbd5db;border-radius:16px;padding:4px}
 nav button,.seg button{border:0;background:none;border-radius:12px;min-height:44px;font-weight:700;color:#3b4454}
 nav [aria-pressed=true],.seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #1c22302e}
 .lead{margin:20px 0 10px;font-weight:700}
@@ -74,6 +74,9 @@ details{margin-top:4px}summary{font-weight:700;min-height:44px;display:flex;alig
 #note{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;width:max-content;max-width:90vw}
 #load{min-height:80vh;min-height:80dvh;display:grid;place-content:center;gap:14px;text-align:center;padding:20px}#load h1{font-size:64px;justify-content:center}#load div{height:14px;border-radius:7px;background:#c6d0d7;overflow:hidden;width:min(280px,70vw);margin:auto}#prog{display:block;height:100%;width:3%;background:var(--go)}
 #a-feed{height:46vh;height:46dvh;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:14px;background:#fff;padding:4px 12px}#a-feed button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f3;background:none;padding:12px 0;white-space:pre-line;line-height:1.5}#a-feed:empty::before{content:'Nothing written yet';color:var(--soft);display:block;padding:12px 0}#a-moves .ck{align-items:flex-start;padding:10px 0;border-top:1px solid #e6ecef}#a-moves .ck span{display:block}#a-moves .ck .hint{display:block}#a-count{min-height:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#a-shown:empty{display:none}#a-feed .hint{display:block;font-size:15px;margin-top:4px}.two+#a-shown+#a-feed{margin-top:10px}
+nav button{padding:4px 2px;font-size:16px}
+.f+.f{margin-top:10px}#v-battle .btn.main{margin-top:12px}.turn{max-width:88%;margin:10px 0;border:0;border-radius:4px 18px 18px 18px;padding:10px 14px;text-align:left;display:block;background:#eaf0f3;white-space:pre-line;line-height:1.45}.turn.b{margin-left:auto;border-radius:18px 4px 18px 18px;background:var(--tint)}.turn small{display:block;font-size:14px;color:var(--soft)}button.turn[aria-pressed=true]{box-shadow:0 0 0 3px var(--go)}.turn textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;margin:6px 0}.turn .row{margin-top:8px}
+.rk{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #e6ecef}.rk:first-child{border-top:0}.rk>div{flex:1}.rk h3{font-size:18px;overflow-wrap:anywhere}.rk .hint{display:block;font-size:15px}.rk .num{font:400 26px/1 Bagel,Atk,sans-serif}.bt{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e6ecef;background:none;padding:12px 0}.bt span{display:block}#b-err{color:#a3262f}
 .six{display:grid;grid-template-columns:1fr 1fr;gap:8px}#d-now{margin:0 0 14px}#d-now p{font-size:20px;line-height:1.35}#d-now .hint{font-size:16px}#d-now .ws{margin-bottom:6px}#d-chips:empty{display:none}.tw .w{padding-bottom:3px}.tw .fix .t{color:var(--soft);font-weight:400}.tw .line{align-items:flex-start}.tw .rm{margin-left:auto;flex:none;width:44px;min-height:44px;border:0;background:none;color:var(--soft);padding:0}.tw .rm svg{display:block;margin:auto}#t-lines{margin:14px 0}#t-say{margin-bottom:8px}.tw .seg{margin:4px 0 12px}
 .space{height:150px}body.open .space{height:70vh}
 @media(prefers-reduced-motion:no-preference){.p i{transition:transform .09s}#sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px)}}#blob:active svg{transform:rotate(-8deg)}}
@@ -81,7 +84,7 @@ details{margin-top:4px}summary{font-weight:700;min-height:44px;display:flex;alig
 <div id="load"><h1><span style="color:#dd2f45">B</span><span style="color:#d9760f">i</span><span style="color:#c79a00">n</span><span style="color:#17874f">d</span><span style="color:#1a73d1">e</span><span style="color:#8a3fc4">r</span></h1><p>Mixing 48,000 words of paint</p><div><i id="prog"></i></div></div>
 <div id="app" hidden>
 <header class="wrap"><div class="top"><h1><span style="color:#dd2f45">B</span><span style="color:#d9760f">i</span><span style="color:#c79a00">n</span><span style="color:#17874f">d</span><span style="color:#1a73d1">e</span><span style="color:#8a3fc4">r</span></h1><button id="blob" type="button" aria-label="Give me a tip"><svg viewBox="0 0 56 52"><path d="M10 9C19-1 41 1 49 11c8 11 3 31-10 37-12 5-30 2-35-10C0 28 3 16 10 9Z" fill="#dc4f8d"/><path d="M14 12c7-6 19-8 27-4" stroke="#ffb3d2" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="21" cy="25" rx="5.5" ry="6.5" fill="#fff"/><ellipse cx="36" cy="25" rx="5.5" ry="6.5" fill="#fff"/><circle cx="22" cy="26" r="2.8" fill="#1c2230"/><circle cx="35" cy="26" r="2.8" fill="#1c2230"/><path d="M22 37c4 4 9 4 13 0" stroke="#1c2230" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button><button id="tip" type="button" hidden></button></div>
-<nav aria-label="Sections"><button id="t-page" type="button" aria-pressed="true">Page</button><button id="t-binder" type="button" aria-pressed="false">Binder</button><button id="t-song" type="button" aria-pressed="false">Song</button><button id="t-auto" type="button" aria-pressed="false">Auto</button></nav></header>
+<nav aria-label="Sections"><button id="t-page" type="button" aria-pressed="true">Page</button><button id="t-binder" type="button" aria-pressed="false">Binder</button><button id="t-song" type="button" aria-pressed="false">Song</button><button id="t-auto" type="button" aria-pressed="false">Auto</button><button id="t-battle" type="button" aria-pressed="false">Battle</button></nav></header>
 <main class="wrap">
 <div id="v-page">
 <p class="lead">Tap a painting to open its verse</p><div class="shelf" id="shelf"></div>
@@ -139,6 +142,14 @@ details{margin-top:4px}summary{font-weight:700;min-height:44px;display:flex;alig
 <p class="hint" style="margin:10px 0">Tap a verse to open it on the page. Best first scores the rhyme, the sounds inside the lines, an even beat, and words that belong to the same subject, with extra when two subjects collide. The moves take turns, so you see the best of each.</p>
 <div class="row"><button class="btn" id="a-copy" type="button">Copy it all</button><button class="btn" id="a-file" type="button">Text file</button><button class="btn" id="a-clear" type="button">Start over</button></div></section>
 <section class="box"><h2>Moves</h2><p class="hint">Every trick it may use. Turn one off and the run stops using it.</p><div id="a-moves"></div></section></div>
+<!-- ORANGE PHONE EDIT: accounts, rappers and battles -->
+<div id="v-battle" hidden>
+<section class="box" id="b-ring"><h2>Rap battle</h2><p class="hint">Two rappers trade lines. Each reply grabs a word from the line before it.</p>
+<div class="two"><div class="f"><label for="b-a">In this corner</label><select id="b-a"></select></div><div class="f" style="margin-top:0"><label for="b-b">And in this one</label><select id="b-b"></select></div></div>
+<button class="btn main" id="b-go" type="button">Start the battle</button><div id="b-draft"></div></section>
+<section class="box" id="b-open"><h2>Vote</h2><p class="hint">Every vote moves both ranks, and beating a higher ranked rapper moves them more.</p><div id="b-list"></div><div id="b-show"></div></section>
+<section class="box"><h2>Rappers</h2><div id="b-ranks"></div></section>
+<section class="box" id="b-acct"></section></div>
 </main><div class="space"></div></div>
 <div id="sheet" role="dialog" aria-label="Details" hidden><button id="x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="wrap" id="sb"></div></div>
 <div id="note" role="status" hidden></div>
@@ -338,7 +349,7 @@ const MIX={shape:'sentence',size:35,rhyme:60,punch:55,odd:45,metre:'iambic',sche
 let S={title:'',lines:[],lock:{},nudge:{},bank:['door hinge','orange','storage','porridge'],pages:[],mix:{...MIX},bpm:92,view:'words',song:{vibe:0,style:'',parts:{}},start:''};
 let past=[],tab='page',play=null,picked=null,sheet=null;
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j)S={...S,...j,mix:{...MIX,...j.mix}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloud()};
 const snap=()=>{past.push(JSON.stringify({title:S.title,lines:S.lines,lock:S.lock,nudge:S.nudge}));if(past.length>60)past.shift()};
 function undo(){if(!past.length)return note('Nothing to undo yet');Object.assign(S,JSON.parse(past.pop()));stop();draw();if(sheet&&sheet.kind==='word')closeSheet()}
 let nt;function note(t){const n=$('#note');n.textContent=t;n.hidden=false;clearTimeout(nt);nt=setTimeout(()=>n.hidden=true,2600)}
@@ -422,9 +433,9 @@ function drawSong(){if(!S.song.set)fillSong();const v=$('#vibes');v.replaceChild
   const p=$('#parts');p.replaceChildren();PARTS.forEach(([id,n])=>{const q=S.song.parts[id];const d=el('div','part');const lb=el('label','',n);lb.htmlFor='p-'+id;const s=el('select');s.id='p-'+id;[['none',id==='intro'||id==='outro'?'Instrumental':'Leave out'],['page','This page'],...S.pages.map((x,i)=>['#'+i,x.t]),['new','Fresh']].forEach(([k,t])=>{const o=el('option','',t);o.value=k;s.append(o)});s.value=q.k;if(!s.value){s.value='none';q.k='none'}s.onchange=()=>{q.k=s.value;if(q.k==='new')again();save();drawSong()};
     const again=()=>{q.l=E.verse({...S.mix,lines:id==='pre'?2:4,scheme:id==='hook'?'AAAA':S.mix.scheme},{bank:bank()})};const c=el('canvas');const ls=partLines(id);if(ls.length)paint(c,ls.slice(0,6),200,90);else c.hidden=true;const r=el('div','r');r.append(lb,s);if(q.k==='new'){const b=el('button','btn sm','Repaint');b.type='button';b.onclick=()=>{again();save();drawSong()};r.append(b)}d.append(c,r);p.append(d)});$('#out').value=songText();save()}
 // ---------- helper
-const TIPS={auto:['Let it run long, save the text file, and hunt for the good lines afterward.','The word in brackets over each verse says which move made each line, so you can tell what is working.','Turn off everything but one move to hear what that move does on its own.'],page:['Matching colours are matching vowels. Two lines ending in the same colour rhyme, or come close.','Rhymes that match two or three strokes back sound richer than rhymes that match only the last one.','Tap the number beside a line to lock it. New verse then builds around it.','B, D, G, K, P and T stop the air, so they land like drum hits. Slide Punch up for more of them.','Say it out loud at tempo. The mouth finds a clumsy line faster than the eye does.','Tall stroke, thin stroke, tall stroke, thin stroke. That zigzag is the rhythm.'],binder:['Words are filed by sound, not by meaning, so a drawer is a ready made rhyme family.','Turn on Use my binder words in the mix and new verses reach for these first.'],song:['Your lyrics are copied into the song sheet exactly as they are. Only the bracketed lines are added.','A hook with fewer beats than the verse gives the singer room.']};let ti={};
+const TIPS={battle:['A machine score of 100 means it grabbed a word, rhymed and sat on the beat. It says nothing about being funny.','When you pick a line, that rapper starts using that kind of move more often.','Tap Write it on any turn to put your own words in a rapper\'s mouth.'],auto:['Let it run long, save the text file, and hunt for the good lines afterward.','The word in brackets over each verse says which move made each line, so you can tell what is working.','Turn off everything but one move to hear what that move does on its own.'],page:['Matching colours are matching vowels. Two lines ending in the same colour rhyme, or come close.','Rhymes that match two or three strokes back sound richer than rhymes that match only the last one.','Tap the number beside a line to lock it. New verse then builds around it.','B, D, G, K, P and T stop the air, so they land like drum hits. Slide Punch up for more of them.','Say it out loud at tempo. The mouth finds a clumsy line faster than the eye does.','Tall stroke, thin stroke, tall stroke, thin stroke. That zigzag is the rhythm.'],binder:['Words are filed by sound, not by meaning, so a drawer is a ready made rhyme family.','Turn on Use my binder words in the mix and new verses reach for these first.'],song:['Your lyrics are copied into the song sheet exactly as they are. Only the bracketed lines are added.','A hook with fewer beats than the verse gives the singer room.']};let ti={};
 function tip(){const b=$('#tip');if(!b.hidden){b.hidden=true;return}const l=TIPS[tab];ti[tab]=((ti[tab]??-1)+1)%l.length;b.textContent=l[ti[tab]];b.hidden=false}
-function go2(t){tab=t;stop();closeSheet();$('#tip').hidden=true;['page','binder','song','auto'].forEach(x=>{$('#v-'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-pressed',x===t)});if(t==='binder')drawBinder();if(t==='song')drawSong();if(t==='auto')drawRun();if(t==='page')draw();scrollTo(0,0)}
+function go2(t){tab=t;stop();closeSheet();$('#tip').hidden=true;['page','binder','song','auto','battle'].forEach(x=>{$('#v-'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-pressed',x===t)});if(t==='binder')drawBinder();if(t==='song')drawSong();if(t==='auto')drawRun();if(t==='battle')openRing();if(t==='page')draw();scrollTo(0,0)}
 // ---------- ORANGE PHONE EDIT: saying twister. {word:tag} marks a slot
 const SAYINGS=`Dot your {i's:L} and cross your {t's:L}
 Mind your {p's:L} and {q's:L}
@@ -790,7 +801,7 @@ family:'grandma uncle cousin nephew mother brother|casserole couch photo remote 
 const ROLE={};for(const k in CAST){const[a,b,c,d,e]=CAST[k].split('|').map(x=>x.split(' '));ROLE[k]={who:a,thing:b,place:c,did:d,how:e};SUBJ[k]+=' '+[...a,...b,...c].join(' ')}
 const poolOf={};let topic='',clash='';
 function pool(k){if(poolOf[k])return poolOf[k];const r=ROLE[k],o={n:[...r.who,...r.thing,...r.place],p:r.thing.map(w=>refit(w,'n','p')),d:[...r.did],j:[...r.how],v:[],z:[],g:[]};SUBJ[k].split(' ').forEach(w=>{const t=E.look(w).p;if(o[t]&&!o[t].includes(w))o[t].push(w)});return poolOf[k]=o}
-const pull=()=>S.salad==='un'?.95:S.salad==='half'?.6:S.steer?.5:0;
+let wheel=false;const pull=()=>wheel?.95:S.salad==='un'?.95:S.salad==='half'?.6:S.steer?.5:0;
 // every move asks here for a word, so the wheel turns all of them
 const nextW=(t,o)=>{if(topic&&Math.random()<pull()){const a=pool(Math.random()<.3&&clash?clash:topic)[t];if(a&&a.length)return any(a)}return E.word(t,o)};
 const newTopic=()=>{const ks=Object.keys(ROLE);topic=S.steer||any(ks);clash=Math.random()<.4?any(ks.filter(x=>x!==topic)):''};
@@ -900,10 +911,112 @@ function wireRun(){if(S.salad==null)S.salad='half';$('#a-steer').append(...Objec
   $('#a-copy').onclick=()=>copy(runText(),'Whole run copied');$('#a-file').onclick=()=>dl(new Blob([runText()],{type:'text/plain'}),'run','txt');
   $('#a-clear').onclick=()=>{if(Date.now()-clearAt>4000){clearAt=Date.now();return note('Tap Start over again to erase this recording')}clearAt=0;stopRun();R={v:[],n:0};seenL=new Set();bins=new Map();half=null;feedAt=-1;saveRun();drawRun()};
   $('#a-moves').append(...MOVES.map(([k,n,d])=>{const l=el('label','ck'),i=el('input');i.type='checkbox';i.id='mv-'+k;i.checked=!S.off.includes(k);i.onchange=()=>{S.off=S.off.filter(x=>x!==k);if(!i.checked)S.off.push(k);save()};const t=el('span');t.append(n,el('span','hint',d));l.append(i,t);return l}));addEventListener('pagehide',()=>auto&&saveRun());drawRun()}
+// ---------- ORANGE PHONE EDIT: rap battles. A move is a rule for what the next line does to the last one
+const BARS={open:`They call me {me} and I came for your spot/With a {thing1} in my hand and with all that I got
+It's {me} on the mic with a {how1} little grin/So go tell your {who1} let the trouble begin
+Ladies and gentlemen, {me} is here/I'm the loudest old {who1} to ever bend an ear
+I'm {me} from the {place1} and I don't come cheap/I got a {who1} and a {thing1} and I don't need sleep`,
+top:`You call that a {grab}? I've seen better at the dump/My {who1} sat on one and it gave him a lump
+Your {grab} is so weak that it needs a long nap/My {thing1} did your whole set and it didn't even rap
+That {grab} that you're waving got a crack down the side/I seen it at the {place1} when it laid down and died
+Your {grab} called my {who1} and it begged for a ride/Said it can't stand the smell on the passenger side
+If your {grab} had a brain it would leave you today/It told my {who1} so and it packed right away
+I traded your {grab} for a {thing1} and a stick/And the {who1} at the {place1} said he got the bad pick
+Your {grab} is so old that it farts out dust/My {who1} wouldn't touch it for the fear of the rust
+I showed them your {grab} and the whole {place1} laughed/The {who1} said it looks like a kid's first draft`,
+yes:`Yes, I saw that {grab}, and it's pretty, it's true/And it comes with a leash so it won't run from you
+Yes, you got a {grab}, and I'm happy you do/And tomorrow my {who1} gets the {grab} and you too
+Yes, bring out the {grab}, and go bring out the band/And I'll still take the {place1} with a {thing1} in my hand
+Yes, tell them all about the {grab} that you own/And then tell them who signed when you took out the loan
+Yes, you're king of the {grab}, and I'll give you the crown/And I made it from a {thing1}, so don't let it fall down
+Yes, that {grab} is a beauty, and I mean every word/And it's still not as big as the lies that I heard`,
+no:`No, that wasn't a {grab}, that was somebody's shoe/And the {who1} who was in it is looking for you
+No, you never had a {grab}, you just borrowed the box/I could hear nothing rattle but a couple of rocks
+No, I don't want your {grab}, put it back on the shelf/I'm the {who1} of the {place1} and I made it myself
+No, you can't say {grab} with your mouth full of lies/The {who1} at the {place1} had to cover his eyes
+No, the {grab} isn't yours, and that coat isn't either/The {who1} took one look and he needed a breather
+No, a {grab} doesn't scare me, not up or down/I was raised by a {who1} on the bad side of town`,
+rule:`Your talent's not under the {grab}, I checked/It's not in the {place1}, so what's left to inspect
+It wasn't the {grab}, and it wasn't the beat/It wasn't the crowd, so it must be your feet
+You brought up the {grab}, so let's count what you're not/Not a {who1}, not a {who2}, not a threat, not hot
+Not a rhyme, not a {grab}, not a line, not a clue/Take away what you don't have and that leaves only you
+I know where your {grab} is by where it's not at/It's not in your hand and it's not in your hat`,
+hear:`You said {grab}, I heard {grab~n}, and I like mine more/Yours fell out of your mouth and rolled under the door
+Did you say {grab} or {grab~n}? Speak up when you spit/Either one that you meant, it was still not a hit
+My {who1} heard {grab~n}, but I told him it's {grab}/Now he's out at the {place1} looking after the {grab~n}
+You can call it a {grab}, but it sounds like a {grab~n}/And I still wouldn't trade you my {how1} old {grab~n}`,
+brag:`Keep the {grab}, I'm the {who1} that the {place1} can't hold/I {did1} every {thing1} before it was sold
+While you played with a {grab} I was winning my fights/They put my {who1} up on the {place1} in lights
+You got you a {grab}? Well, I got me a pool/I got a {how1} old {who1} who lays down the rule
+My {thing1} ate your {grab} and it's still got room/I'm the reason the {place1} had to buy a new broom
+Forget about the {grab}, let me show you some skill/I came here to eat and you're paying the bill`,
+close:`So goodnight, {you}, put your {grab} in the trunk/My {who1} says you rhyme like you're three quarters drunk
+So long, {you}, it was fun while it lasted/You came with a {grab} and your {grab} just got blasted
+That's {me} on the mic, and the {grab} is all mine/Go stand by the {who1} at the back of the line
+Now {you} can go home with a {grab} and a frown/And {me} gets the {place1} and the rest of the town`};
+const TURN=Object.fromEntries(Object.entries(BARS).map(([k,v])=>[k,v.split('\n').map(x=>x.split('/'))]));
+const SAID={open:'the opener',top:'the dozens, topping it',yes:'yes, and',no:'flat out no',rule:'ruling it out',hear:'hearing it wrong',brag:'a brag',close:'the closer',own:'written by hand'};
+const TRADE=['top','yes','no','rule','hear','brag'];
+const tag=r=>r.name.replace(/[{}\n]/g,'');
+function bar(m,me,you,grab,used,gone){for(const ls of shuf(TURN[m].filter(x=>!gone.has(x[0])))){const v={},nouns=[],R0=ROLE[me.subject]||ROLE.music;
+    const t=ls.map(l=>l.replace(/[{](who|thing|place|did|how)(\d)[}]/g,(q,r,i)=>{if(v[r+i])return v[r+i];const a=R0[r].filter(x=>!used.has(x)&&x!==grab),w=any(a.length?a:R0[r]);used.add(w);if(r!=='did'&&r!=='how')nouns.push(w);return v[r+i]=w}).replace(/[{]grab~n[}]/g,`{${grab}~n}`).replace(/[{]grab[}]/g,grab||'').replace(/[{]me[}]/g,()=>tag(me)).replace(/[{]you[}]/g,()=>tag(you)));
+    const old=[topic,clash,wheel];topic=ROLE[me.subject]?me.subject:'music';clash='';wheel=true;let o;try{o=frame(t,S.mix)}finally{[topic,clash,wheel]=old}
+    if(!o)continue;gone.add(ls[0]);return{t:o.join('\n'),n:nouns,f:ls[0]}}return null}
+const pickMove=(r,last)=>{const a=TRADE.filter(m=>m!==last),w=a.map(m=>+(r.moves||{})[m]||1);let x=Math.random()*w.reduce((p,q)=>p+q,0);for(let i=0;i<a.length;i++){x-=w[i];if(x<=0)return a[i]}return a[0]};
+const nounsIn=t=>[...new Set(toks(t).map(x=>x.w.toLowerCase()))].filter(w=>{const o=E.look(w);return w.length>2&&o.p==='n'&&o.r>120&&!o.x&&!/^(way|lot|bit|one|half|side|mine|fun|more|like|got|get|while|last|own)$/.test(w)});
+function reply(D,i){const s=i%2?'b':'a',me=D[s],you=D[s==='a'?'b':'a'],prev=D.turns[i-1],from=prev&&(prev.n&&prev.n.length?prev.n:nounsIn(prev.t)),grab=prev&&any(from.filter(x=>!D.grabbed.has(x)).length?from.filter(x=>!D.grabbed.has(x)):from.length?from:['mouth']);
+  const mine=D.turns.filter((x,k)=>x&&k%2===i%2&&k<i).pop();for(let k=0;k<14;k++){const m=i===0?'open':i>=D.len-2?'close':pickMove(me,mine&&mine.m),r=bar(m,me,you,grab,D.used,D.gone);if(r){if(grab)D.grabbed.add(grab);return{s,m,t:r.t,n:r.n}}if(k>8)D.gone.clear()}}
+// one turn out of 100: did it grab a word, does it rhyme, does it sit on the beat
+function points(t,prev){const ls=t.split('\n').filter(Boolean),ends=ls.map(l=>E.look(lastW(l)||'a')),big=x=>toks(x).map(y=>y.w.toLowerCase()).filter(w=>w.length>2&&E.look(w).r>120);
+  let g=1;if(prev){const p=new Set(big(prev));g=big(t).some(w=>p.has(w))?1:0}
+  const rh=ends.length<2?0:ends[0].w!==ends[1].w&&ends[0].k===ends[1].k?1:ends[0].t===ends[1].t?.6:0,n=ls.map(l=>toks(l).reduce((a,x)=>a+E.look(x.w).syl.length,0)),bt=n.length<2?0:Math.max(0,1-Math.abs(n[0]-n[1])/Math.max(...n)*2.5);return Math.round(g*40+rh*35+bt*25)}
+const tally=D=>{const r={a:[],b:[]};D.turns.forEach((x,i)=>{x.p=points(x.t,i?D.turns[i-1].t:'');r[x.s].push(x.p)});const m=a=>Math.round(a.reduce((p,q)=>p+q,0)/(a.length||1));return[m(r.a),m(r.b)]};
+// ---------- account and saving. Same login as the other apps on this database
+const API='https://vogxdikogfaxhwcgajfg.supabase.co',PUB='sb_publishable_b9N7M8W5NpGgsus1ZUQgaw_3QQBxFm1',SKEY='binder-session',YKEY='binder-sync';
+var sess,who,syncT,joining;const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+async function api(path,body,tok){let r;try{r=await fetch(API+path,{method:body===undefined?'GET':'POST',headers:{apikey:PUB,...(tok?{Authorization:'Bearer '+tok}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)})}catch(e){throw Error('No connection to the scoreboard right now')}
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const e=Error((j&&(j.msg||j.message||j.error_description))||'Something went wrong, error '+r.status);e.status=r.status;throw e}return j}
+const keepSess=j=>{sess={a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in-60)*1000};local(SKEY,sess)};let fresh=null;
+async function token(){if(!sess)return'';if(Date.now()<sess.x)return sess.a;fresh=fresh||api('/auth/v1/token?grant_type=refresh_token',{refresh_token:sess.r}).then(keepSess).catch(e=>{if(e.status>=400&&e.status<500){sess=who=null;local(SKEY,null);drawAcct()}throw e}).finally(()=>fresh=null);await fresh;return sess.a}
+const db=async q=>api('/rest/v1/'+q,undefined,sess?await token():''),rpc=async(f,b)=>api('/rest/v1/rpc/binder_'+f,b||{},await token());
+const SAVED=['title','lines','bank','pages','sayings','daffs','mix','bpm','song','off','salad','steer'];const bundle=()=>Object.fromEntries(SAVED.filter(k=>S[k]!==undefined).map(k=>[k,S[k]]));
+function cloud(){if(!who||joining)return;const y=local(YKEY)||{};y.dirty=true;local(YKEY,y);clearTimeout(syncT);syncT=setTimeout(pushSave,3000)}
+async function pushSave(){try{const sent=JSON.stringify(bundle()),at=await rpc('put',{p_state:JSON.parse(sent)});local(YKEY,{at,dirty:JSON.stringify(bundle())!==sent});if($('#b-saved'))$('#b-saved').textContent='Everything is saved to your account.'}catch(e){if($('#b-saved'))$('#b-saved').textContent='Saved on this phone only for now. '+e.message}}
+const blend=(a,b)=>{const seen=new Set();return[...(a||[]),...(b||[])].filter(x=>{const k=JSON.stringify(x);if(seen.has(k))return false;seen.add(k);return true})};
+async function joinUp(name){joining=true;try{who=await rpc('me',{p_name:name||null});const y=local(YKEY),c=(await db('binder_saves?select=state,saved_at'))[0];
+    if(c){const mine=y&&y.at,newer=!mine||new Date(c.saved_at)>new Date(y.at);if(newer){if(mine&&!y.dirty)Object.assign(S,c.state);else{['bank','pages','sayings','daffs'].forEach(k=>S[k]=blend(S[k],c.state[k]));if(SAMPLES.some(x=>x.t===S.title)&&c.state.lines){S.title=c.state.title;S.lines=c.state.lines}}S.lock={};S.nudge={};S.mix={...MIX,...S.mix};draw();drawTwist()}}
+  }finally{joining=false}await pushSave()}
+function drawAcct(err){const b=$('#b-acct');b.replaceChildren();if(who){const o=el('button','btn sm','Sign out');o.type='button';o.onclick=async()=>{clearTimeout(syncT);if((local(YKEY)||{}).dirty)await pushSave();const t=sess&&sess.a;sess=who=null;local(SKEY,null);local(YKEY,null);if(t)api('/auth/v1/logout?scope=local',{},t).catch(()=>{});openRing()};const p=el('p','hint','Everything you make here saves to your account by itself.');p.id='b-saved';b.append(el('h2','',who.name),p,o);return}
+  b.innerHTML='<h2>Your account</h2><p class="hint">Saves your pages, words and rappers, and lets you vote. It is the same login as our other apps.</p><form id="b-form"><div class="f"><label for="b-mail">Email</label><input id="b-mail" type="email" autocomplete="username" required></div><div class="f"><label for="b-pass">Password</label><input id="b-pass" type="password" autocomplete="current-password" minlength="6" required></div><div class="f"><label for="b-name">Name people see</label><input id="b-name" maxlength="30" autocomplete="nickname"></div><p id="b-err" role="alert"></p><div class="row" style="margin-top:12px"><button class="btn" type="submit" value="in">Sign in</button><button class="btn" type="submit" value="up">Make an account</button></div></form>';if(err)$('#b-err').textContent=err;
+  $('#b-form').onsubmit=async e=>{e.preventDefault();const up=e.submitter&&e.submitter.value==='up',m=$('#b-mail').value.trim(),p=$('#b-pass').value,n=$('#b-name').value.trim(),say=t=>{if($('#b-err'))$('#b-err').textContent=t},bs=b.querySelectorAll('button');if(up&&!n)return say('Pick a name people will see');bs.forEach(x=>x.disabled=true);say('');
+    try{const j=await api(up?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email:m,password:p,...(up?{data:{name:n}}:{})});if(!j.access_token){say('Check your email for the link, then sign in here');return}keepSess(j);await joinUp(n);await openRing();note('Signed in')}catch(x){who=null;say(x.message)}finally{bs.forEach(x=>x.disabled=false)}}}
+// ---------- the ring
+let crew=[],fights=[],voted={},D=null,shown=null,hit=null;const N=x=>x.toLocaleString('en-US');
+const by=id=>crew.find(r=>r.id===id);const btn=(t,f,c)=>{const b=el('button',c||'btn sm',t);b.type='button';b.onclick=async()=>{b.disabled=true;try{await f()}catch(e){note(e.message)}finally{b.disabled=false}};return b};
+async function loadRing(){const[r,g,v]=await Promise.all([db('binder_rappers?retired=is.false&select=*,player:binder_players(id,name,house)&order=rank.desc,created_at.asc&limit=300'),db('binder_battles?select=*,ra:binder_rappers!binder_battles_a_fkey(id,name,subject),rb:binder_rappers!binder_battles_b_fkey(id,name,subject)&order=created_at.desc&limit=30'),who?db('binder_votes?select=battle_id,side'):[]]);crew=r;fights=g;voted=Object.fromEntries(v.map(x=>[x.battle_id,x.side]))}
+async function openRing(){drawAcct();drawRing();try{await loadRing()}catch(e){note(e.message)}drawRing()}
+function drawRing(){['a','b'].forEach((k,i)=>{const s=$('#b-'+k),old=s.value;s.replaceChildren(...crew.map(r=>{const o=el('option','',r.name);o.value=r.id;return o}));if(by(old))s.value=old;else if(crew[i])s.value=crew[i].id});$('#b-go').disabled=crew.length<2;drawDraft();drawFights();drawRanks()}
+function drawRanks(){const b=$('#b-ranks');b.replaceChildren(...crew.map(r=>{const d=el('div','rk'),t=el('div'),m=Object.entries(r.moves||{}).filter(x=>TRADE.includes(x[0])&&x[1]>1).sort((x,y)=>y[1]-x[1])[0];t.append(el('h3','',r.name),el('span','hint',`${cap(r.subject)}, made by ${r.player?r.player.name:'someone'}. ${N(r.votes_won)} votes won, ${N(r.votes_lost)} lost.${m?' Leans on '+SAID[m[0]]+'.':''}`));const best=el('div');t.append(best);d.append(t,el('span','num',String(r.rank)));
+    const row=el('div','row');row.append(btn('Best lines',async()=>{const l=await db(`binder_lines?rapper_id=eq.${r.id}&select=body,hits&order=hits.desc&limit=5`);best.replaceChildren(...(l.length?l.map(x=>{const p=el('p','',x.body+(x.hits>1?`\n${x.hits} people picked this`:''));p.style.cssText='white-space:pre-line;margin:8px 0';return p}):[el('p','hint','Nobody has picked a line of theirs yet.')]))}));
+    if(who&&r.player&&r.player.id===who.id){let armed=0;row.append(btn('Retire',async()=>{if(Date.now()-armed>4000){armed=Date.now();return note('Tap Retire again to send them home')}await rpc('retire',{p_rapper:r.id});await openRing()}))}row.style.marginTop='8px';t.append(row);return d}));
+  if(who){const f=el('form');f.innerHTML='<div class="f" style="margin-top:16px"><label for="r-name">New rapper</label><input id="r-name" minlength="2" maxlength="30" placeholder="name" autocomplete="off" required></div><div class="f"><label for="r-sub">Raps about</label><select id="r-sub"></select></div><button class="btn main" type="submit">Sign them up</button>';f.querySelector('select').append(...Object.keys(ROLE).sort().map(k=>{const o=el('option','',cap(k));o.value=k;return o}));
+    f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;try{await rpc('add_rapper',{p_name:$('#r-name').value,p_subject:$('#r-sub').value});await openRing();note('Welcome to the ring')}catch(x){note(x.message)}finally{b.disabled=false}};b.append(f)}else b.append(el('p','hint','Sign in below to make your own rappers.'))}
+const turnBox=(x,name,tag)=>{const d=el(tag,'turn '+x.s);d.append(el('small','',`${name}, ${SAID[x.m]||x.m}`),document.createTextNode(x.t));return d};
+function startBattle(){const a=by($('#b-a').value),b=by($('#b-b').value);if(!a||!b||a.id===b.id)return note('Pick two different rappers');D={a,b,len:10,turns:[],used:new Set(),gone:new Set(),grabbed:new Set()};for(let i=0;i<D.len;i++)D.turns.push(reply(D,i));drawDraft();$('#b-draft').scrollIntoView({block:'start',behavior:'smooth'})}
+function drawDraft(){const b=$('#b-draft');b.replaceChildren();if(!D)return;const[pa,pb]=tally(D);D.turns.forEach((x,i)=>{const d=turnBox(x,D[x.s].name,'div');
+    if(D.edit===i){d.lastChild.remove();const t=el('textarea');t.value=x.t;t.maxLength=380;t.setAttribute('aria-label','Your line');const r=el('div','row');r.append(btn('Use it',()=>{const v=t.value.split('\n').map(y=>y.trim()).filter(Boolean).join('\n');if(v.length<3)return note('Write a line first');if(v!==x.t)D.turns[i]={s:x.s,m:'own',t:v};D.edit=null;drawDraft()}));d.append(t,r)}
+    else{const r=el('div','row');r.append(btn('Another',()=>{const n=reply(D,i);if(n)D.turns[i]=n;drawDraft()}),btn('Write it',()=>{D.edit=i;drawDraft();b.querySelector('textarea').focus()}));d.append(r,el('small','',`Machine score ${x.p}`));d.lastChild.style.marginTop='6px'}b.append(d)});
+  b.append(el('p','',`The machine has ${D.a.name} at ${pa} and ${D.b.name} at ${pb}.`),el('p','hint','That counts the grabbed word, the rhyme and the beat. Who won is up to the voters.'));const r=el('div','row');r.style.marginTop='12px';r.append(btn('Put it up for a vote',async()=>{if(!who){note('Sign in at the bottom first');$('#b-acct').scrollIntoView({block:'start',behavior:'smooth'});return}const id=await rpc('post_battle',{p_a:D.a.id,p_b:D.b.id,p_turns:D.turns.map(x=>({s:x.s,m:x.m,t:x.t,p:x.p})),p_score_a:pa,p_score_b:pb});D=null;shown=id;hit=null;await openRing();$('#b-open').scrollIntoView({block:'start',behavior:'smooth'})}),btn('Open as a page',()=>{setPage(`${D.a.name} against ${D.b.name}`,D.turns.flatMap(x=>[...x.t.split('\n'),'']).slice(0,-1));go2('page')}),btn('Throw it out',()=>{D=null;drawDraft()}));b.append(r)}
+function drawFights(){const b=$('#b-list'),v=$('#b-show');v.replaceChildren();b.replaceChildren();const g=fights.find(x=>x.id===shown);
+  if(g){const mine=voted[g.id];g.turns.forEach((x,i)=>{const d=turnBox(x,x.s==='a'?g.ra.name:g.rb.name,mine?'div':'button');if(!mine){d.type='button';d.setAttribute('aria-pressed',hit===i);d.onclick=()=>{hit=hit===i?null:i;const y=scrollY;drawFights();scrollTo(0,y)}}v.append(d)});
+    const r=el('div','row');if(mine)v.append(el('p','',`You voted for ${mine==='a'?g.ra.name:g.rb.name}. It stands at ${g.votes_a} for ${g.ra.name} and ${g.votes_b} for ${g.rb.name}.`),el('p','hint',`The machine had ${g.ra.name} at ${g.score_a} and ${g.rb.name} at ${g.score_b}.`));else{v.append(el('p','hint','Tap the line that hit you hardest, then say who won. Picking a line teaches that rapper to use that move more.'));[['a',g.ra],['b',g.rb]].forEach(([k,q])=>r.append(btn(q.name+' won',async()=>{if(!who){note('Sign in at the bottom first');$('#b-acct').scrollIntoView({block:'start',behavior:'smooth'});return}const o=await rpc('vote',{p_battle:g.id,p_side:k,p_hit:hit});hit=null;note(`${q.name} goes up ${o.gain}`);await openRing()},'btn')))}
+    r.append(btn('Back to the list',()=>{shown=null;hit=null;drawFights()}));r.style.marginTop='12px';v.append(r);return}
+  if(!fights.length)return b.append(el('p','none','No battles up yet. Start one and put it up for a vote.'));b.append(...fights.map(x=>{const d=el('button','bt');d.type='button';d.append(el('span','',`${x.ra.name} against ${x.rb.name}`),el('span','hint',voted[x.id]?`You voted. ${x.votes_a} to ${x.votes_b}`:`${x.votes_a+x.votes_b} ${x.votes_a+x.votes_b===1?'vote':'votes'}, waiting on yours`));d.onclick=()=>{shown=x.id;hit=null;drawFights();$('#b-open').scrollIntoView({block:'start'})};return d}))}
+function wireBattle(){$('#b-go').onclick=startBattle;sess=local(SKEY);if(sess)joinUp().then(()=>tab==='battle'&&openRing()).catch(()=>{who=null;if(tab==='battle')drawAcct()});addEventListener('pagehide',()=>{if(who&&(local(YKEY)||{}).dirty)pushSave()})}
 // ---------- wire up
 function wire(){
   $('#shelf').append(...SAMPLES.map(s=>card(s.t,s.l,()=>{setPage(s.t,[...s.l]);note(s.n)},s.k)));
-  ['page','binder','song','auto'].forEach(t=>$('#t-'+t).onclick=()=>go2(t));$('#blob').onclick=tip;$('#tip').onclick=tip;
+  ['page','binder','song','auto','battle'].forEach(t=>$('#t-'+t).onclick=()=>go2(t));$('#blob').onclick=tip;$('#tip').onclick=tip;
   $('#new').onclick=newVerse;$('#new2').onclick=()=>{newVerse();$('#card').scrollIntoView({block:'start',behavior:'smooth'})};$('#undo').onclick=undo;$('#play').onclick=go;$('#vw').onclick=()=>{S.view='words';picked=null;stop();draw()};$('#vb').onclick=()=>{S.view='bars';stop();closeSheet();draw()};
   $('#bpm').value=S.bpm;$('#bpmv').textContent=S.bpm;$('#bpm').oninput=e=>{S.bpm=+e.target.value;$('#bpmv').textContent=S.bpm;stop();save()};
   $('#write').onclick=()=>{stop();closeSheet();$('#ed').value=S.lines.join('\n');$('#edit').hidden=false;$('#verse').hidden=true;$('#tools').hidden=true;$('#ed').focus()};
@@ -918,7 +1031,7 @@ function wire(){
   $('#start').value=S.start;$('#start').oninput=e=>{S.start=e.target.value;save()};
   document.querySelectorAll('.look').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input');i.blur();look(i.value)});$('#rand').onclick=()=>look(E.random().w);
   $('#style').oninput=e=>{S.song.style=e.target.value;$('#out').value=songText();save()};$('#refill').onclick=()=>{fillSong();drawSong()};$('#copys').onclick=()=>copy($('#out').value,'Song sheet copied');$('#txts').onclick=()=>dl(new Blob([$('#out').value],{type:'text/plain'}),'song','txt');
-  if(!S.lines.length){S.title=SAMPLES[0].t;S.lines=[...SAMPLES[0].l]}draw();wireTwist();wireRun()}
+  if(!S.lines.length){S.title=SAMPLES[0].t;S.lines=[...SAMPLES[0].l]}draw();wireTwist();wireRun();wireBattle()}
 (async()=>{try{const r=await fetch('words.txt');if(!r.ok)throw 0;const rd=r.body&&r.body.getReader?r.body.getReader():null;let t='';if(rd){const d=new TextDecoder();let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;t+=d.decode(value,{stream:true});$('#prog').style.width=Math.min(100,n/8300)+'%'}t+=d.decode()}else t=await r.text();E.load(t);wire();$('#load').hidden=true;$('#app').hidden=false}catch(e){$('#load p').textContent='The word list did not load. Check the connection and reload the page.';console.error(e)}})();
 })();
 
