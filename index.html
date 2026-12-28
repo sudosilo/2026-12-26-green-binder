@@ -73,7 +73,7 @@ details{margin-top:4px}summary{font-weight:700;min-height:44px;display:flex;alig
 #sb h2{padding-right:50px;margin-bottom:8px}#sb #new{white-space:nowrap;flex:none}.btn.main{margin-top:10px}
 #note{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;width:max-content;max-width:90vw}
 #load{min-height:80vh;min-height:80dvh;display:grid;place-content:center;gap:14px;text-align:center;padding:20px}#load h1{font-size:64px;justify-content:center}#load div{height:14px;border-radius:7px;background:#c6d0d7;overflow:hidden;width:min(280px,70vw);margin:auto}#prog{display:block;height:100%;width:3%;background:var(--go)}
-.tw .w{padding-bottom:3px}.tw .fix .t{color:var(--soft);font-weight:400}.tw .line{align-items:flex-start}.tw .rm{margin-left:auto;flex:none;width:44px;min-height:44px;border:0;background:none;color:var(--soft);padding:0}.tw .rm svg{display:block;margin:auto}#t-lines{margin:14px 0}#t-say{margin-bottom:8px}.tw .seg{margin:4px 0 12px}
+.six{display:grid;grid-template-columns:1fr 1fr;gap:8px}#d-now{margin:0 0 14px}#d-now p{font-size:20px;line-height:1.35}#d-now .hint{font-size:16px}#d-now .ws{margin-bottom:6px}#d-chips:empty{display:none}.tw .w{padding-bottom:3px}.tw .fix .t{color:var(--soft);font-weight:400}.tw .line{align-items:flex-start}.tw .rm{margin-left:auto;flex:none;width:44px;min-height:44px;border:0;background:none;color:var(--soft);padding:0}.tw .rm svg{display:block;margin:auto}#t-lines{margin:14px 0}#t-say{margin-bottom:8px}.tw .seg{margin:4px 0 12px}
 .space{height:150px}body.open .space{height:70vh}
 @media(prefers-reduced-motion:no-preference){.p i{transition:transform .09s}#sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px)}}#blob:active svg{transform:rotate(-8deg)}}
 </style>
@@ -98,9 +98,15 @@ details{margin-top:4px}summary{font-weight:700;min-height:44px;display:flex;alig
 <div class="f"><select id="t-say" aria-label="Saying"></select></div>
 <form class="find" id="t-own"><input id="t-mine" aria-label="Your own saying" placeholder="or type your own" autocomplete="off"><button class="btn" type="submit">Use it</button></form>
 <div id="t-lines"></div>
-<div class="row"><button class="btn" id="t-trade" type="button">Trade places</button><button class="btn" id="t-sound" type="button">Sounds like</button><button class="btn" id="t-rhyme" type="button">Rhyme</button></div>
+<div class="six"><button class="btn" id="t-trade" type="button">Trade places</button><button class="btn" id="t-sound" type="button">Sounds like</button><button class="btn" id="t-rhyme" type="button">Rhyme</button><button class="btn" id="t-spoon" type="button">Trade front sounds</button><button class="btn" id="t-weld" type="button">Weld two sayings</button><button class="btn" id="t-wreck" type="button">Wreck the ending</button></div>
 <p class="hint" style="margin:12px 0">Tap a word up top to pick what gets swapped. Tap a swapped word below it to try another.</p>
 <div class="row"><button class="btn sm" id="t-page2" type="button">Open as a page</button><button class="btn sm" id="t-add" type="button">Add to this page</button></div></section>
+<section class="box" id="daffy"><h2>Daffynitions</h2><p class="hint">Hear a word as the other words hiding inside it, then define those instead.</p>
+<div id="d-now" aria-live="polite"></div>
+<div class="row"><button class="btn" id="d-next" type="button">Another one</button><button class="btn" id="d-add" type="button">Add to this page</button></div>
+<p class="hint" style="margin:18px 0 8px">Make your own. Type a word, pick how it breaks, say what it means.</p>
+<form class="find" id="d-form"><input id="d-word" aria-label="Word to break" placeholder="any long word" autocomplete="off" autocapitalize="none"><button class="btn" type="submit">Break it</button></form>
+<div id="d-make" hidden><div class="chips" id="d-chips"></div><div class="f"><label for="d-split">Sounds like</label><input id="d-split" autocomplete="off" autocapitalize="none"></div><div class="f" style="margin-top:10px"><label for="d-mean">So it means</label><input id="d-mean" autocomplete="off" autocapitalize="none"></div><button class="btn" id="d-keep" type="button" style="margin-top:10px">Keep it</button></div></section>
 <section class="box"><h2>Look up a sound</h2><p class="hint">Any word or phrase, to see its rhythm and everything that rhymes.</p><form class="find look"><input id="q1" aria-label="Word or phrase" placeholder="orange" autocomplete="off" autocapitalize="none"><button class="btn" type="submit">Look</button></form><button class="btn sm" id="rand" type="button" style="margin-top:8px">Surprise me</button></section>
 <section class="box"><h2>The mix</h2><p class="hint">Words are picked by sound alone. Nothing here knows what they mean.</p>
 <div class="seg" role="group" aria-label="Shape"><button id="m-sentence" type="button">Sentence shaped</button><button id="m-soup" type="button">Pure soup</button></div>
@@ -179,6 +185,14 @@ function swaps(w,tag,mode,o){const L=abc(w),b=look(w),good=(x,t)=>x.w!==b.w&&ok(
   if(mode==='rhyme'){const n0=b.syl.length,all=rhymes(b,o.swear).filter(x=>good(x,t)),same=all.filter(x=>x.syl.length===n0),a=same.length>5?same:[...same,...all.filter(x=>x.syl.length!==n0&&x.syl.length<=n0+1)],n=a.length<4?near(b,o.swear).slice(0,80).filter(x=>good(x,t)&&x.syl.length<=b.syl.length+1):[];return[...new Set([...a,...n].slice(0,24).map(x=>x.w))]}
   if(L)return ABC[L].split(' ');
   const k=flat(b);return W.filter(x=>x.p&&flat(x).startsWith(k)&&(flat(x)===k?good(x)&&x.p!=='e'||x.w!==b.w&&ok(x,o.swear)&&x.r<20000:good(x,t)&&!x.w.startsWith(b.w+'s'))).sort((x,y)=>x.syl.length-y.syl.length||x.r-y.r).slice(0,16).map(x=>x.w)}
+// trade the front sounds of two words, using a real word for the result whenever one exists
+let byFlat;const HEAD=/^(qu|y(?=[aeiou])|[^aeiouy']+)/i;
+function spoon(ws,slots,o){if(!byFlat){byFlat=new Map();for(const x of W){const k=flat(x);if(!byFlat.has(k)||byFlat.get(k).x&&!x.x)byFlat.set(k,x)}}
+  const c=ws.map((w,i)=>({i,w:w.toLowerCase(),o:look(w)})).filter(x=>!abc(x.w)&&(x.o.r>120&&x.w.length>2&&!x.w.includes("'")||slots.includes(x.i))&&x.o.syl[0].on&&HEAD.test(x.w)),out=[];
+  const RUDE=/^(shit|dick|tit|cock|piss|fuck|cunt|ass|slut|whore|bitch|prick|twat|crap|hoe|ho|puss)/,NEVER=/^(chink|spic|coon|kike|fag|nig|gook|dyke|tard|retard|wop|trann|paki)/;
+  const put=(a,b)=>{const ph=b.o.syl[0].on+flat(a.o).slice(a.o.syl[0].on.length),hit=byFlat.get(ph),sp=b.w.match(HEAD)[0]+a.w.replace(HEAD,''),same=map.get(sp);const res=[sp,hit?hit.w:''];if(res.some(x=>NEVER.test(x))||!o.swear&&(hit&&hit.x||same&&same.x||res.some(x=>RUDE.test(x))))return null;return hit&&hit.r<30000&&!hit.nm?{w:hit.w,n:1}:{w:sp,n:0}};
+  for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){const a=c[i],b=c[j];if(a.o.syl[0].on===b.o.syl[0].on)continue;const x=put(a,b),y=put(b,a);if(!x||!y||x.w===a.w||y.w===b.w)continue;const w=[...ws];w[a.i]=x.w;w[b.i]=y.w;out.push({w,q:x.n+y.n+(slots.includes(a.i)+slots.includes(b.i))*.3})}
+  return out.sort((a,b)=>b.q-a.q).map(x=>x.w)}
 const tagOf=w=>{if(abc(w))return'L';const o=map.get(w.toLowerCase());return o&&o.r>150?o.p:''};
 function mk(w,syl,g){const a=anchor(syl);const o={w,syl,p:'',r:99999,a,st:st(syl),k:keyOf(syl,a),t:skel(syl,a),g:!!g,hit:0};return o}
 const say=o=>o.syl.map((s,i)=>{const on=i?splitOn(o.syl[i-1].co)[1]:s.on;const co=i<o.syl.length-1?splitOn(s.co)[0]:s.co;const f=x=>[...x].map(c=>CN[c]||c).join('');const t=f(on)+VN[s.v]+f(co);return s.s===1?t.toUpperCase():t}).join('-');
@@ -263,7 +277,7 @@ function bar(syl,steps){const n=syl.length;if(!n)return[];const g=steps/n,INF=1e
   for(let i=0;i<n;i++){c.push(new Float64Array(steps).fill(INF));b.push(new Int16Array(steps).fill(-1));for(let p=i;p<=steps-(n-i);p++){const m=p%4===0?0:p%2===0?1:2;const s=syl[i].s;const here=s===1?[0,1.2,3][m]:s===2?[.3,.6,1.4][m]:[1.6,.3,.2][m];
       if(i===0){c[0][p]=here+p*.25;continue}for(let q=i-1;q<p;q++){const d=p-q,v=c[i-1][q]+here+Math.pow(d-g,2)*.22;if(v<c[i][p]){c[i][p]=v;b[i][p]=q}}}}
   let e=0;for(let p=0;p<steps;p++)if(c[n-1][p]+(steps-1-p)*.12<c[n-1][e]+(steps-1-e)*.12)e=p;const out=[];for(let i=n-1;i>=0;i--){out[i]=e;e=b[i][e]}return out}
-return{swaps,tagOf,abc,FAN,ABC,hits,load,look,rhymes,near,beat,mash,verse,reline,bar,say,VN,get size(){return W.length},random:()=>{const c=W.filter(x=>x.syl.length>2&&x.r<16000&&x.p&&!x.x);return pick(c,Math.random)}}
+return{spoon,swaps,tagOf,abc,FAN,ABC,hits,load,look,rhymes,near,beat,mash,verse,reline,bar,say,VN,get size(){return W.length},random:()=>{const c=W.filter(x=>x.syl.length>2&&x.r<16000&&x.p&&!x.x);return pick(c,Math.random)}}
 })();
 // GREEN PHONE EDIT: page, paint and song sheet
 (()=>{
@@ -428,6 +442,158 @@ The {pen:n} is mightier than the {sword:n}
 {Blood:n} is thicker than {water:n}
 Plenty of {fish:p} in the {sea:n}
 Keep your {friends:p} close and your {enemies:p} closer`.split('\n');
+// ORANGE PHONE EDIT: welds, wrecked endings and daffynitions
+// halves that weld: front | back | joint. Same joint means the grammar holds. P takes a tail, S wants a predicate, C is if and then
+const HALVES=`Dot your i's|and cross your t's|P
+Mind your p's and q's||P
+Don't count your chickens|before they hatch|P
+Don't put all your eggs|in one basket|P
+A bird in the hand|is worth two in the bush|S
+The early bird|gets the worm|S
+Kill two birds|with one stone|P
+A rolling stone|gathers no moss|S
+You can lead a horse to water|but you can't make him drink|P
+Don't look a gift horse|in the mouth|P
+Put the cart|before the horse|P
+You can't teach an old dog new tricks||P
+Let sleeping dogs lie||P
+It's raining cats and dogs||P
+When the cat is away|the mice will play|C
+Let the cat|out of the bag|P
+Don't judge a book|by its cover|P
+Don't bite the hand that feeds you||P
+You can't have your cake|and eat it too|P
+An apple a day|keeps the doctor away|S
+The apple|doesn't fall far from the tree|S
+Too many cooks spoil the broth||P
+The pot calling the kettle black||P
+If you can't stand the heat|get out of the kitchen|C
+Out of the frying pan||P
+Where there's smoke|there's fire|C
+Strike|while the iron is hot|P
+Hit the nail|on the head|P
+The squeaky wheel|gets the grease|S
+Make hay|while the sun shines|P
+Every cloud|has a silver lining|S
+The grass|is always greener on the other side|S
+People in glass houses shouldn't throw stones||P
+All that glitters|is not gold|S
+One man's trash|is another man's treasure|S
+If the shoe fits|wear it|C
+Burn the candle|at both ends|P
+Actions speak louder than words||P
+The pen|is mightier than the sword|S
+Blood|is thicker than water|S
+Plenty of fish|in the sea|P
+Keep your friends close|and your enemies closer|P
+Money|doesn't grow on trees|S
+A watched pot|never boils|S
+Curiosity|killed the cat|S
+When life gives you lemons|make lemonade|C
+If it ain't broke|don't fix it|C
+When in Rome|do as the Romans do|C
+Rome|wasn't built in a day|S
+Bite the bullet||P
+We'll burn that bridge|when we come to it|P`.split('\n').map(x=>x.split('|'));
+// same start, wrong finish
+const WRECK=`Dot your i's and cross your fingers|Dot your i's and then your eyes get tired
+Mind your p's and I'll mind the fries|Mind your p's and queue like the rest of us
+Don't count your chickens in front of the chickens|Don't count your chickens, it takes all day
+Don't put all your eggs in your pocket|Don't put all your eggs in one omelet
+A bird in the hand is going to need a paper towel|A bird in the hand makes it hard to clap
+The early bird gets the worm, so sleep in and get pancakes|The early bird gets the parking spot
+Kill two birds and you're off the bird committee|Kill two hours with one phone
+A rolling stone gathers speed|A rolling stone gathers a lawsuit at the bottom of the hill
+You can lead a horse to water but he wanted a lemonade|You can lead a horse to water but he won't fit in the pool
+Don't look a gift horse in the garage|Don't look a gift horse up online to see what it cost
+Put the cart back where you found it|Put the cart before the horse and call it a bumper
+You can't teach an old dog to split the check|You can't teach an old dog, he skipped registration
+Let sleeping dogs have the couch|Let sleeping dogs pay some rent
+It's raining cats and nobody brought a litter box|It's raining cats and dogs, so watch out for the poodles
+When the cat is away the dog gets the good chair|When the cat is away the mice order pizza
+Let the cat out of the bag and into the vet bill|Let the cat out, now let him in, now let him out
+Don't judge a book by its movie|Don't judge a book, you didn't even read it
+Don't bite the hand, it's been in the truck all day|Don't bite the hand that holds the remote
+You can't have your cake, I ate it in the car|You can't have your cake and my cake too
+An apple a day is seven apples a week|An apple a day keeps anyone away if you throw it right
+The apple doesn't fall far, but it always finds my windshield|The apple doesn't fall when anyone is looking
+Too many cooks and nobody doing dishes|Too many cooks have a podcast
+The pot calling the kettle collect|The pot calling the kettle at three in the morning
+If you can't stand the heat don't move to the desert|If you can't stand the heat get a smaller jalapeno
+Out of the frying pan and onto my shirt|Out of the frying pan, into a tortilla
+Where there's smoke there's dinner|Where there's smoke there's my brother in law with a brisket
+Strike while the iron is hot, then buy a new shirt|Strike while the boss is on vacation
+Hit the nail on the thumb|Hit the nail on the third try
+The squeaky wheel gets the cart nobody wants|The squeaky wheel is always on my cart
+Make hay while the neighbors are asleep|Make hay, then sneeze until Thursday
+Every cloud has a parade it's looking for|Every cloud has my picnic on its calendar
+The grass is always greener where the septic tank is|The grass is always greener when somebody else mows it
+People in glass houses should get dressed in the basement|People in glass houses go broke on curtains
+All that glitters is still in the carpet from Christmas|All that glitters is not refundable
+One man's trash is on my side of the fence|One man's trash is another man's yard sale
+If the shoe fits, buy two pair|If the shoe fits it's not on sale
+Burn the candle and forget the cake|Burn the candle at both ends and you can't put it down
+Actions speak louder than my muffler|Actions speak louder after ten o'clock
+The pen is mightier than the sword until it runs out of ink|The pen is never by the phone
+Blood is thicker than water, but gravy beats them both|Blood is thicker than the hospital coffee, barely
+Plenty of fish in the freezer|Plenty of fish in the sea and I caught a boot
+Keep your friends close and your charger closer|Keep your friends close and your enemies on mute`.split('\n').map(x=>x.split('|'));
+const TAGS=['and that is how I lost my deposit','or so I told the judge','but not on a Tuesday','unless there is a buffet','and nobody clapped','while supplies last','according to a guy at the gas station','and I have the receipt','but only in the parking lot','then ask for a refund'];
+const DAFFY=`dandelion|dandy lion|a big cat in a good suit
+carpet|car pet|the dog that rides shotgun
+mushroom|mush room|where the oatmeal sleeps
+cargo|car go|what the gas pedal is for
+bargain|bar gain|the ten pounds you got from beer
+parking|park king|the man who runs the swings
+pumpkin|pump kin|your cousins at the gas station
+warehouse|where house|what you ask when you're lost
+island|eye land|where your contacts wash up
+catalog|cattle log|a cow's diary
+kidnap|kid nap|the best hour of a parent's day
+bandage|band age|how long they've been on tour
+window|win dough|what the casino promised you
+lettuce|let us|what the kids yell at the door
+toucan|two can|one more than one can
+wicked|wick kid|a candle maker's son
+seesaw|sea saw|a tool for cutting waves
+behave|bee have|everything the hive owns
+pasture|past your|how the cow knew it was bedtime
+cartoon|car tune|a song you only sing at red lights
+kidney|kid knee|the first thing to get scraped
+ketchup|catch up|what slow fries have to do
+walnut|wall nut|somebody who really loves drywall
+doughnut|dough nut|somebody crazy about money
+pirate|pie rate|what the bakery charges
+pilot|pile it|how I load a truck
+sandwich|sand which|a hard choice at the beach
+icicle|eye sickle|the wrong tool for a stray lash
+paradox|pair of docks|parking for two boats
+paradise|pair of dice|all you need to lose the rent
+stalemate|stale mate|a husband past his sell by date
+monkey|monk key|how you get in the monastery
+donkey|dawn key|what starts the morning
+rampage|ramp age|how old the loading dock is
+tulips|two lips|everything a kiss needs
+earring|ear ring|a phone call nobody else can hear
+address|a dress|what she wore to the post office
+attack|a tack|a small thing to sit on
+abundance|a bun dance|Friday night at the bakery
+illegal|ill eagle|a bird that called in sick
+carnation|car nation|the whole country at five o'clock
+explain|eggs plain|breakfast with nothing on it
+cantaloupe|can't elope|why we paid for a big wedding
+honeydew|honey do|her list for Saturday
+relief|re leaf|a tree's plan for April
+pharmacist|farm assist|a hand with the tractor
+mistake|miss steak|the prettiest thing on the grill
+thesaurus|the sore us|everybody the day after moving
+barbecue|barber queue|the line for a haircut
+intense|in tents|where campers fall asleep
+justice|just ice|the cheapest drink on the menu
+antelope|aunt elope|why your uncle is single
+headlight|head light|how it goes after a haircut
+necklace|neck less|a bad day for a giraffe
+shampoo|sham poo|a fake you can still step in`.split('\n').map(x=>x.split('|'));
 let T;const plain=t=>t.replace(/[{]([^:]+):.[}]/g,'$1');
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 function setSaying(src){const tags=[...src.matchAll(/[{]([^:]+):(.)[}]/g)],t=plain(src),ts=toks(t),slot={};let at=0;
@@ -440,6 +606,14 @@ const ODD={mice:'mouse',fish:'fish',enemies:'enemy',water:'water'},ODDS={mouse:'
 const refit=(w,from,to)=>{const s=x=>'pz'.includes(x),n=x=>'nvj'.includes(x);if(s(from)&&n(to))return ODD[w]||(/ies$/.test(w)&&w.length>4?w.slice(0,-3)+'y':/(ch|sh|ss|x)es$/.test(w)?w.slice(0,-2):w.replace(/s$/,''));
   if(n(from)&&s(to))return ODDS[w]||(/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':/(ch|sh|s|x)$/.test(w)?w+'es':w+'s');return w};
 const lineText=ws=>{const ts=toks(T.t);return join(ts.map((x,i)=>({...x,w:ws[i]})))};
+const txt=l=>l.t||lineText(l.w);
+const any=a=>a[Math.floor(Math.random()*a.length)];
+function weld(){let h=HALVES.find(x=>(x[0]+' '+x[1]).trim()===T.t);
+  if(!h){const m=T.t.replace(/[.!?,]+$/,'').match(/^(.+?\S),? ((?:in|on|with|before|by|at|while|and|from|under|over|but|when|until|like) .+)$/i);h=m?[m[1],m[2],'P']:[T.t.replace(/[.!?,]+$/,''),'','P']}
+  const front=!h[1]||Math.random()<.6,o=any(HALVES.filter(x=>x[2]===h[2]&&x!==h&&(front?x[1]:1)&&x[0]!==h[0]));
+  const [a,b]=front?[h[0],o[1]]:[o[0],h[1]];return a+(h[2]==='C'&&!/^there's/.test(b)?', ':' ')+b}
+function wreck(){const i=SAYINGS.findIndex(x=>plain(x)===T.t),l=i<0?[]:WRECK[i],done=T.lines.map(txt),left=l.filter(x=>!done.includes(x));return left.length?any(left):T.t.replace(/[.!?,]+$/,'')+', '+any(TAGS)}
+const make=(mode,k)=>mode==='weld'?{m:mode,t:weld()}:mode==='wreck'?{m:mode,t:wreck()}:mode==='spoon'?(w=>w&&{m:mode,w:fixLine(w)})(E.spoon(toks(T.t).map(x=>x.w),Object.keys(T.slot).map(Number),S.mix)[k]):(w=>w&&{m:mode,w:fixLine(w)})(makeTwist(mode));
 function makeTwist(mode){const base=toks(T.t).map(x=>x.w),ix=Object.keys(T.slot).map(Number).sort((a,b)=>a-b),o=S.mix,ws=[...base],lw=i=>E.abc(base[i])?base[i]:base[i].toLowerCase(),end=ix[ix.length-1];
   if(mode==='trade'){const by=1+Math.floor(Math.random()*(ix.length-1));ix.forEach((i,k)=>{const from=ix[(k+by)%ix.length];ws[i]=E.abc(base[from])?lw(from):refit(lw(from),T.slot[from],T.slot[i]);if(i===end&&E.abc(ws[i]))ws[i]=T.lines.some(l=>l.m==='trade')?shuf(E.ABC[E.abc(ws[i])].split(' '))[0]:E.ABC[E.abc(ws[i])].split(' ')[0]});return ws}
   let hit=0;ix.forEach(i=>{if(i!==end&&Math.random()<.35)return;
@@ -447,26 +621,41 @@ function makeTwist(mode){const base=toks(T.t).map(x=>x.w),ix=Object.keys(T.slot)
     const c=E.swaps(lw(i),T.slot[i],mode,o).filter(w=>!ws.includes(w));if(c.length){ws[i]=c[Math.floor(Math.pow(Math.random(),1.5)*Math.min(12,c.length))];hit=1}});
   if(!hit)for(const i of ix){const c=E.swaps(lw(i),T.slot[i],mode,o);if(c.length){ws[i]=shuf(c.slice(0,12))[0];hit=1;break}}
   return hit?ws:null}
-function twist(mode){const ix=Object.keys(T.slot);if(!ix.length)return note('Tap a word in the saying first');if(mode==='trade'&&ix.length<2)return note('Trading needs two words picked');
+function twist(mode){const ix=Object.keys(T.slot);if(!ix.length&&!['weld','wreck','spoon'].includes(mode))return note('Tap a word in the saying first');if(mode==='trade'&&ix.length<2)return note('Trading needs two words picked');
   if(T.lines.length>=15)return note('That is a full page. Open it or take a line out.');
-  const seen=new Set([lineText(fixLine(toks(T.t).map(x=>x.w))),...T.lines.map(l=>lineText(l.w))]);
-  for(let k=0;k<50;k++){const m=makeTwist(mode);if(!m)break;const w=fixLine(m);if(!seen.has(lineText(w))){T.lines.push({m:mode,w});drawTwist();return save()}}
-  note(mode==='sound'?'Nothing else sounds like those words':mode==='trade'?'Those words have traded every way they can':'No more rhymes for those words')}
+  const seen=new Set([lineText(fixLine(toks(T.t).map(x=>x.w))),...T.lines.map(txt)]);
+  for(let k=0;k<50;k++){const n=make(mode,k);if(!n)break;if(!seen.has(txt(n))){T.lines.push(n);drawTwist();return save()}}
+  note(mode==='spoon'?'No more front sounds to trade in this one':mode==='weld'?'That one is welded to everything it fits':mode==='sound'?'Nothing else sounds like those words':mode==='trade'?'Those words have traded every way they can':'No more rhymes for those words')}
 function nextWord(l,i){const L=T.lines[l],orig=toks(T.t)[i].w,b=E.abc(orig)?orig:orig.toLowerCase(),g=T.slot[i]||E.tagOf(orig)||'n',cur=L.w[i].toLowerCase();
   const all=[...new Set([...E.swaps(b,g,'sound',S.mix),...(g==='L'?Object.values(E.ABC).map(x=>x.split(' ')[0]):[]),...E.swaps(b,g,'rhyme',S.mix)])];if(!all.length)return note(`Nothing to swap in for ${orig}`);
   const ws=[...L.w];ws[i]=all[(all.indexOf(cur)+1)%all.length];L.w=fixLine(ws);drawTwist();save()}
+function reroll(l){const old=T.lines[l],seen=new Set([T.t,...T.lines.map(txt)]);for(let k=0;k<50;k++){const n=make(old.m,k);if(n&&!seen.has(txt(n))){T.lines[l]=n;drawTwist();return save()}}note('That was the last one')}
 function drawTwist(){const box=$('#t-lines');box.replaceChildren();const ts=toks(T.t),base=ts.map(x=>x.w);
+  const outBtn=l=>{const r=el('button','rm');r.type='button';r.setAttribute('aria-label','Take this line out');r.innerHTML='<svg width="14" height="14" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';r.onclick=()=>{T.lines.splice(l,1);drawTwist();save()};return r};
   const row=(ws,l)=>{const d=el('div','line'),w=el('div','ws');ws.forEach((x,i)=>{const b=wordEl({...ts[i],w:x},0,i);delete b.dataset.l;delete b.dataset.w;const live=T.slot[i]!=null||(l>=0&&x.toLowerCase()!==base[i].toLowerCase()&&!/^an?$/i.test(x));
       if(l<0){b.classList.toggle('on',live);b.setAttribute('aria-pressed',live);b.onclick=()=>{if(live)delete T.slot[i];else T.slot[i]=E.tagOf(x)||'n';drawTwist();save()}}
       else if(live)b.onclick=()=>nextWord(l,i);else{b.classList.add('fix');b.disabled=true}w.append(b)});d.append(w);
-    if(l>=0){const r=el('button','rm');r.type='button';r.setAttribute('aria-label','Take this line out');r.innerHTML='<svg width="14" height="14" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';r.onclick=()=>{T.lines.splice(l,1);drawTwist();save()};d.append(r)}box.append(d)};
-  row(base,-1);T.lines.forEach((l,i)=>row(l.w,i));
+    if(l>=0)d.append(outBtn(l));box.append(d)};
+  const free=(l,li)=>{const d=el('div','line'),w=el('div','ws'),xs=toks(l.t),lc=x=>x&&x.w.toLowerCase();let p=0,q=0;while(p<xs.length&&lc(xs[p])===lc(ts[p]))p++;if(!p)while(q<xs.length&&lc(xs[xs.length-1-q])===lc(ts[ts.length-1-q]))q++;
+    xs.forEach((x,i)=>{const b=wordEl(x,0,i);delete b.dataset.l;delete b.dataset.w;if(i>=p&&i<xs.length-q)b.onclick=()=>reroll(li);else{b.classList.add('fix');b.disabled=true}w.append(b)});d.append(w,outBtn(li));box.append(d)};
+  row(base,-1);T.lines.forEach((l,i)=>l.t?free(l,i):row(l.w,i));
   const s=$('#t-say');s.replaceChildren();[...(S.sayings||[]),...SAYINGS].forEach(x=>{const o=el('option','',plain(x));o.value=x;s.append(o)});s.value=T.src}
-const twistLines=()=>[T.t,...T.lines.map(l=>lineText(l.w))];
+const twistLines=()=>[T.t,...T.lines.map(txt)];
+// daffynitions: the built in ones plus any you keep
+const daffs=()=>[...(S.daffs||[]),...DAFFY];let dq=[],dn;
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+function drawDaffy(){const b=$('#d-now');b.replaceChildren();const w=el('div','ws');[dn[0],...dn[1].split(' ')].forEach((x,i)=>{const e=wordEl({a:'',w:x,b:''},0,i);delete e.dataset.l;delete e.dataset.w;e.onclick=()=>look(x);w.append(e);if(!i)w.append(el('span','hint','sounds like'))});b.append(w,el('p','',cap(dn[2])));
+  if((S.daffs||[]).includes(dn)){const r=el('button','btn sm','Take this one out');r.type='button';r.onclick=()=>{S.daffs=S.daffs.filter(x=>x!==dn);dq=[];save();nextDaffy()};b.append(r)}}
+function nextDaffy(){if(!dq.length)dq=shuf(daffs()).filter(x=>x!==dn);dn=dq.pop();drawDaffy()}
+function wireDaffy(){nextDaffy();$('#d-next').onclick=nextDaffy;
+  $('#d-add').onclick=()=>{closeSheet();snap();S.lines=[...S.lines,`${cap(dn[0])}, ${dn[2]}`];stop();draw();$('#card').scrollIntoView({block:'end',behavior:'smooth'});note('Added to the page')};
+  const clean=x=>x.replace(/[’]/g,"'").replace(/\s+/g,' ').trim();
+  $('#d-form').onsubmit=e=>{e.preventDefault();const w=clean($('#d-word').value).replace(/[^A-Za-z' -]/g,'').toLowerCase();if(!w)return;$('#d-word').blur();$('#d-word').value=w;$('#d-split').value='';$('#d-mean').value='';$('#d-make').hidden=false;const m=E.mash(E.look(w),S.mix.swear).slice(0,18);$('#d-chips').replaceChildren(...m.map(x=>chip(x,y=>{$('#d-split').value=y;$('#d-mean').focus()})));if(!m.length)note('No clean break found, so type your own')};
+  $('#d-keep').onclick=()=>{const d=[clean($('#d-word').value),clean($('#d-split').value).replace(/[^A-Za-z' -]/g,''),clean($('#d-mean').value)];if(d.some(x=>!/[A-Za-z]/.test(x)))return note('It needs a word, a sound and a meaning');S.daffs=[d,...(S.daffs||[])].slice(0,200);save();dn=d;dq=[];drawDaffy();$('#d-make').hidden=true;$('#d-word').value='';$('#daffy').scrollIntoView({block:'start',behavior:'smooth'});note('Kept')}}
 function wireTwist(){
   $('#t-say').onchange=e=>setSaying(e.target.value);
   $('#t-own').onsubmit=e=>{e.preventDefault();const i=$('#t-mine'),v=i.value.replace(/[{}\n]/g,'').replace(/[’]/g,"'").trim().slice(0,160);if(toks(v).length<2)return note('Type a saying with a few words');i.blur();i.value='';S.sayings=[v,...(S.sayings||[]).filter(x=>x!==v)].slice(0,40);setSaying(v)};
-  ['trade','sound','rhyme'].forEach(m=>$('#t-'+m).onclick=()=>twist(m));
+  wireDaffy();['trade','sound','rhyme','spoon','weld','wreck'].forEach(m=>$('#t-'+m).onclick=()=>twist(m));
   const show=()=>$('#card').scrollIntoView({block:'start',behavior:'smooth'});
   $('#t-page2').onclick=()=>{closeSheet();setPage('Twisted saying',twistLines());show()};
   $('#t-add').onclick=()=>{closeSheet();snap();S.lines=[...S.lines,...twistLines()];stop();draw();show();note('Added to the page')};
